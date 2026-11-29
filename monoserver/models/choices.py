@@ -18,3 +18,8 @@ class UserIdentityType(TextChoices):
     PERSON = ("person", "Person")
     GROUP = ("group", "Group")
     BOT = ("bot", "Bot")
+
+
+class StorageType(TextChoices):
+    FILESYSTEM = ("filesystem", "Filesystem")
+    S3 = ("s3", "Amazon S3")

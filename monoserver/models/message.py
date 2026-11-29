@@ -3,7 +3,7 @@ from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.conf import settings
 
-from monoserver.models.base import BaseTimestampModel
+from monoserver.models.base import BaseTimestampModel, BaseFileModel
 from monoserver.models.fields import PrefixedPrimaryKeyField
 
 
@@ -32,3 +32,15 @@ class Message(BaseTimestampModel):
                 name="idx_message_channel_created",
             ),
         ]
+
+
+class MessageAttachment(BaseFileModel):
+    message = models.ForeignKey(
+        "monoserver.Message",
+        on_delete=models.SET_NULL,
+        related_name="attachments",
+        null=True,
+    )
+
+    class Meta:
+        db_table = "message_attachments"

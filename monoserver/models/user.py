@@ -3,7 +3,7 @@ from django.contrib.auth.models import AbstractBaseUser
 from django.core.exceptions import ValidationError
 from django.db import models, transaction
 
-from monoserver.models.base import BaseTimestampModel
+from monoserver.models.base import BaseTimestampModel, BaseFileModel
 from monoserver.models.fields import PrefixedPrimaryKeyField
 from monoserver.models.choices import UserIdentityType
 
@@ -62,3 +62,12 @@ class User(BaseTimestampModel, AbstractBaseUser):
     @property
     def notification_channel_key(self):
         return f"monobit:user:{self.id}"
+
+
+class UserAvatar(BaseFileModel):
+    user = models.OneToOneField(
+        "monoserver.User", on_delete=models.SET_NULL, related_name="avatar", null=True
+    )
+
+    class Meta:
+        db_table = "user_avatars"
