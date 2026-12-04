@@ -1,0 +1,13 @@
+/*
+ * Vuetify's styles live in CSS layers, so these unlayered rules override them.
+ *
+ * Vuetify sizes text in rem, so lowering the root font size shrinks all text
+ * (typography classes, buttons, inputs, lists) in one place. Browser default is 16px.
+ */
+html {
+  font-size: 14px;
+}
+
+.v-container {
+  padding: 12px;
+}
