@@ -1,23 +1,34 @@
-import { fileURLToPath, URL } from 'node:url'
+import inertia from '@inertiajs/vite';
+import tailwindcss from '@tailwindcss/vite';
+import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
+import vue from '@vitejs/plugin-vue';
+import laravel from 'laravel-vite-plugin';
+import { defineConfig, lazyPlugins } from 'vite-plus';
 
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
-import vuetify from 'vite-plugin-vuetify'
-
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [
-    vue(),
-    vuetify({ autoImport: true }),
-    vueDevTools(),
-  ],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./monoclient', import.meta.url)),
+    lint: {
+        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**'],
+        options: { denyWarnings: true },
     },
-  },
-  server: {
-    port: 3000
-  }
-})
+    fmt: {
+        printWidth: 120,
+        tabWidth: 4,
+        singleQuote: true,
+        ignorePatterns: ['**/*.md', 'resources/views/**'],
+    },
+    plugins: lazyPlugins(() => [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js'],
+            refresh: false,
+            detectTls: false,
+        }),
+        inertia(),
+        vue(),
+        tailwindcss(),
+        wgslVitePlugin(),
+    ]),
+    server: {
+        host: 'localhost',
+        watch: { ignored: ['**/storage/**'] },
+    },
+});

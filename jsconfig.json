@@ -1,8 +1,12 @@
 {
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./monoclient/*"]
-    }
-  },
-  "exclude": ["node_modules", "dist"]
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "types": ["vite/client", "@vgpu/wgsl/wgsl-types"],
+        "paths": {
+            "@/*": ["./resources/js/*"]
+        }
+    },
+    "include": ["resources/js/**/*.js", "resources/js/**/*.vue", "vite.config.js"]
 }
